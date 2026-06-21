@@ -1,25 +1,32 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Send, Check } from "lucide-react";
 
-const footerSections = {
-  Company: [
-    { label: "About Us", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Work", href: "/work" },
-    { label: "Careers", href: "/partner" },
-  ],
-  Support: [
-    { label: "Help Center", href: "#" },
-    { label: "FAQs", href: "#" },
-    { label: "Contact Us", href: "/partner" },
-    { label: "Feedback", href: "#" },
-  ],
-  Legal: [
-    { label: "Terms & Conditions", href: "/terms" },
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Cookie Policy", href: "/cookies" },
-  ],
-};
+const footerCategories = [
+  { label: "Electric", href: "/category/electric" },
+  { label: "Supercars", href: "/category/supercars" },
+  { label: "SUV & Trucks", href: "/category/suv-trucks" },
+  { label: "Classic", href: "/category/classic" },
+  { label: "Motorsport", href: "/category/motorsport" },
+  { label: "Reviews", href: "/category/reviews" },
+  { label: "News", href: "/category/news" },
+];
+
+const footerPages = [
+  { label: "Home", href: "/" },
+  { label: "Trending Articles", href: "/trending" },
+  { label: "Search", href: "/search" },
+  { label: "About Us", href: "/about" },
+];
+
+const footerLegal = [
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Cookie Policy", href: "/cookies" },
+];
 
 const socialLinks = [
   {
@@ -41,18 +48,34 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (email.trim()) {
+      setSubscribed(true);
+      setEmail("");
+    }
+  };
+
   return (
-    <footer className="bg-[#1A1A1A] text-white pt-16 md:pt-20 pb-8" role="contentinfo">
+    <footer className="bg-[#1A1A1A] text-white pt-16 md:pt-20 pb-8" role="contentinfo" id="subscribe-section">
       <div className="container-site">
         {/* Top: Logo + Socials */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-12 md:mb-16 pb-8 border-b border-white/10">
-          <Image
-            src="/logo-1.png"
-            alt="Cazoo Space"
-            width={200}
-            height={48}
-            className="object-contain h-[53px] w-auto brightness-0 invert"
-          />
+          <div>
+            <Image
+              src="/logo-1.png"
+              alt="Auto Indian"
+              width={200}
+              height={48}
+              className="object-contain h-[53px] w-auto brightness-0 invert mb-2"
+            />
+            <p className="font-body text-[12px] text-white/50 max-w-sm">
+              Auto Indian — Premium automotive magazine delivering deep reviews, classic restoration archives, and breaking motorsport coverage.
+            </p>
+          </div>
           <div className="flex items-center gap-3">
             {socialLinks.map((social) => (
               <a
@@ -69,28 +92,84 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Link Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 mb-12 md:mb-16">
-          {Object.entries(footerSections).map(([title, links]) => (
-            <div key={title}>
-              <h4 className="font-body font-semibold text-[14px] text-white mb-4">{title}</h4>
-              <ul className="flex flex-col gap-2.5">
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href} className="font-body text-[13px] text-white/50 hover:text-white transition-colors">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        {/* Link Columns + Newsletter */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12 md:mb-16">
+          <div>
+            <h4 className="font-body font-bold text-[13px] uppercase tracking-wider text-white mb-4">Categories</h4>
+            <ul className="flex flex-col gap-2.5">
+              {footerCategories.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="font-body text-[13px] text-white/50 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-body font-bold text-[13px] uppercase tracking-wider text-white mb-4">Pages</h4>
+            <ul className="flex flex-col gap-2.5">
+              {footerPages.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="font-body text-[13px] text-white/50 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-body font-bold text-[13px] uppercase tracking-wider text-white mb-4">Legal</h4>
+            <ul className="flex flex-col gap-2.5">
+              {footerLegal.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href} className="font-body text-[13px] text-white/50 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Newsletter band */}
+          <div>
+            <h4 className="font-body font-bold text-[13px] uppercase tracking-wider text-white mb-4">Newsletter</h4>
+            <p className="font-body text-[12px] text-white/50 mb-4 leading-relaxed">
+              Get premium automotive stories and track reviews delivered straight to your inbox weekly.
+            </p>
+            {subscribed ? (
+              <div className="flex items-center gap-2 bg-green-950/40 border border-green-500/20 text-green-400 p-3 rounded-lg text-[13px] font-semibold">
+                <Check size={16} />
+                <span>Subscribed successfully!</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="relative flex items-center">
+                <input
+                  type="email"
+                  placeholder="Your email address"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-[#2A2A2A] border border-white/10 rounded-lg py-2.5 pl-4 pr-11 text-[13px] text-white placeholder-white/40 focus:outline-none focus:border-[#C8102E] transition-colors"
+                />
+                <button
+                  type="submit"
+                  aria-label="Subscribe"
+                  className="absolute right-1 bg-[#C8102E] hover:bg-[#9E0C22] text-white p-2 rounded-md transition-colors cursor-pointer"
+                >
+                  <Send size={14} />
+                </button>
+              </form>
+            )}
+          </div>
         </div>
 
         {/* Bottom */}
         <div className="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-body text-[12px] text-white/30">
-            © {new Date().getFullYear()} Cazoo Space Inc. All rights reserved.
+            © {new Date().getFullYear()} Auto Indian. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/terms" className="font-body text-[12px] text-white/30 hover:text-white/60 transition-colors">Terms</Link>

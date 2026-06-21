@@ -1,11 +1,11 @@
 import { MetadataRoute } from "next";
-import { caseStudies } from "@/data/case-studies";
-import { solutions } from "@/data/solutions";
+import { getArticles, authors } from "@/data/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://cazoospace.com";
+  const baseUrl = "https://autoindian.com";
   const now = new Date();
 
+  // Static site pages
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
@@ -20,64 +20,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/work`,
+      url: `${baseUrl}/trending`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/partner`,
+      url: `${baseUrl}/search`,
       lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly",
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/services/b2b-sales`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/fintech`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/financial-services`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/technology`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/energy`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services/brand-activation`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
     },
     {
       url: `${baseUrl}/privacy`,
@@ -99,19 +51,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const solutionPages: MetadataRoute.Sitemap = solutions.map((s) => ({
-    url: `${baseUrl}/solutions/${s.slug}`,
+  // Category listing pages
+  const categoriesList = ["electric", "supercars", "suv-trucks", "classic", "motorsport", "reviews", "news"];
+  const categoryPages: MetadataRoute.Sitemap = categoriesList.map((cat) => ({
+    url: `${baseUrl}/category/${cat}`,
     lastModified: now,
-    changeFrequency: "monthly" as const,
+    changeFrequency: "weekly",
     priority: 0.85,
   }));
 
-  const caseStudyPages: MetadataRoute.Sitemap = caseStudies.map((c) => ({
-    url: `${baseUrl}/work/${c.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
+  // Individual article pages
+  const allArticles = getArticles();
+  const articlePages: MetadataRoute.Sitemap = allArticles.map((art) => ({
+    url: `${baseUrl}/articles/${art.slug}`,
+    lastModified: new Date(art.publishedAt),
+    changeFrequency: "monthly",
+    priority: 0.8,
   }));
 
-  return [...staticPages, ...solutionPages, ...caseStudyPages];
+  // Individual author profile pages
+  const authorPages: MetadataRoute.Sitemap = authors.map((auth) => ({
+    url: `${baseUrl}/authors/${auth.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticPages, ...categoryPages, ...articlePages, ...authorPages];
 }

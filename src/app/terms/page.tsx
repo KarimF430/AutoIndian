@@ -1,12 +1,11 @@
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
-import PalantirCTA from "@/components/sections/PalantirCTA";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Cazoo Space",
-  description: "Terms and conditions for Cazoo Space experiential marketing services.",
-  alternates: { canonical: "https://cazoospace.com/terms" },
+  title: "Terms & Conditions",
+  description: "Terms and conditions for using the Auto Indian automotive magazine website.",
+  alternates: { canonical: "https://autoindian.com/terms" },
 };
 
 export default function TermsPage() {
@@ -62,14 +61,11 @@ export default function TermsPage() {
               <p>
                 If you have any questions about these Terms, please contact us at:
                 <br />
-                <a href="mailto:legal@cazoospace.com">legal@cazoospace.com</a>
-                <br />
-                Toronto, Ontario, Canada
+                <a href="mailto:legal@autoindian.com">legal@autoindian.com</a>
               </p>
             </div>
           </div>
         </section>
-        <PalantirCTA />
       </main>
       <Footer />
     </>

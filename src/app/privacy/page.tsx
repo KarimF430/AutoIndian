@@ -1,12 +1,11 @@
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
-import PalantirCTA from "@/components/sections/PalantirCTA";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Cazoo Space",
-  description: "Privacy Policy detailing how Cazoo Space handles data in compliance with PIPEDA and Canadian privacy laws.",
-  alternates: { canonical: "https://cazoospace.com/privacy" },
+  title: "Privacy Policy",
+  description: "Privacy Policy detailing how Auto Indian handles your personal data.",
+  alternates: { canonical: "https://autoindian.com/privacy" },
 };
 
 export default function PrivacyPage() {
@@ -66,16 +65,13 @@ export default function PrivacyPage() {
 
               <h2>8. Contact Our Privacy Officer</h2>
               <p>
-                If you have any questions or concerns about this Privacy Policy or our data practices, or if you wish to exercise your rights under PIPEDA, please contact our Privacy Officer at:
+                If you have any questions or concerns about this Privacy Policy, please contact us at:
                 <br />
-                <a href="mailto:privacy@cazoospace.com">privacy@cazoospace.com</a>
-                <br />
-                Toronto, Ontario, Canada
+                <a href="mailto:privacy@autoindian.com">privacy@autoindian.com</a>
               </p>
             </div>
           </div>
         </section>
-        <PalantirCTA />
       </main>
       <Footer />
     </>

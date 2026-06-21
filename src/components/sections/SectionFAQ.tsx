@@ -6,20 +6,20 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "What exactly does Cazoo Space do?",
-    answer: "We are the human execution layer for your technology. We combine modern branding, experiential activations, and growth-focused marketing solutions. Whether you are rolling out new hardware across a massive portfolio or launching an app that needs real user adoption, we help increase visibility and drive long-term growth."
+    question: "What is Auto Indian?",
+    answer: "Auto Indian is a premium digital automotive publication covering hypercars, electric vehicles, offroad trucks, classic restoration projects, and global motorsport news."
   },
   {
-    question: "How do your field teams work with our technology?",
-    answer: "We assign specialized field teams that are specifically trained on your exact hardware and software. We align our experts precisely with your requirements to ensure seamless integration and accurate on-site representation."
+    question: "How are your track times and telemetry data verified?",
+    answer: "All vehicle performance testing is conducted on closed racing circuits by professional drivers using professional VBOX GPS data loggers and diagnostic sensors to ensure absolute accuracy."
   },
   {
-    question: "What is included in a Brand Activation campaign?",
-    answer: "Our brand activations are high-impact experiential campaigns and pop-ups. We deploy on-site, face-to-face campaigns designed to transform passive observers into loyal brand advocates and drive real adoption."
+    question: "Can I submit my custom car project for a restoration feature?",
+    answer: "Absolutely! We love sharing custom builds and garage projects. Reach out to our editorial team or get in touch directly with Priya Sharma in the Classics section."
   },
   {
-    question: "How do you measure the success of an activation?",
-    answer: "We focus heavily on measurable growth. We track hard data like registrations, app downloads, and daily active users—reporting directly against your specific KPIs to ensure accountability."
+    question: "How can I subscribe to the print edition or newsletters?",
+    answer: "You can sign up for our weekly digital gazette using the newsletter subscription box at the bottom of the page. Announcements regarding special print editions are shared directly with our subscribers."
   }
 ];
 
@@ -57,7 +57,7 @@ export default function SectionFAQ() {
             Frequently Asked <span className="text-[#C8102E]">Questions</span>
           </h2>
           <p className="font-body text-[#777] text-[14px] md:text-[15px] max-w-lg mx-auto">
-            Everything you need to know about our experiential marketing and field operations.
+            Everything you need to know about our testing standards, custom reviews, and editorial values.
           </p>
         </div>
 

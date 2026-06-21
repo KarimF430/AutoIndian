@@ -1,12 +1,11 @@
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
-import PalantirCTA from "@/components/sections/PalantirCTA";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy | Cazoo Space",
-  description: "Learn how Cazoo Space uses cookies to improve your browsing experience.",
-  alternates: { canonical: "https://cazoospace.com/cookies" },
+  title: "Cookie Policy",
+  description: "Learn how Auto Indian uses cookies to improve your browsing experience.",
+  alternates: { canonical: "https://autoindian.com/cookies" },
 };
 
 export default function CookiesPage() {
@@ -55,12 +54,11 @@ export default function CookiesPage() {
               <p>
                 If you have any questions about our use of cookies, please contact us at:
                 <br />
-                <a href="mailto:privacy@cazoospace.com">privacy@cazoospace.com</a>
+                <a href="mailto:privacy@autoindian.com">privacy@autoindian.com</a>
               </p>
             </div>
           </div>
         </section>
-        <PalantirCTA />
       </main>
       <Footer />
     </>

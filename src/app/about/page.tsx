@@ -1,39 +1,15 @@
+import Link from "next/link";
+import Image from "next/image";
 import NavBar from "@/components/layout/NavBar";
 import Footer from "@/components/layout/Footer";
-import PalantirCTA from "@/components/sections/PalantirCTA";
-import PalantirAbout from "@/components/sections/PalantirAbout";
-import Image from "next/image";
-import { Users, Star, LayoutGrid, Activity } from "lucide-react";
-import type { Metadata } from "next";
+import SectionFAQ from "@/components/sections/SectionFAQ";
+import { authors } from "@/data/articles";
+import { BookOpen } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "About | Cazoo Space",
-  description: "At CAZOO SPACE, we believe the future of marketing is built through human connection, creativity, and strategic engagement.",
-  alternates: { canonical: "https://cazoospace.com/about" },
+export const metadata = {
+  title: "About Us",
+  description: "Learn about the mission, testing standards, and editorial team behind Auto Indian Motoring Magazine.",
 };
-
-const corePillars = [
-  {
-    title: "MATCH YOUR TEAM",
-    body: "We assign specialized field teams trained on your exact hardware and software. We align our experts with your requirements.",
-    icon: <Users size={22} strokeWidth={1.5} />
-  },
-  {
-    title: "ACTIVATE YOUR SPACE",
-    body: "We deploy on-site, face-to-face activation campaigns that drive real adoption. We make sure your residents know how to use it.",
-    icon: <Star size={22} strokeWidth={1.5} />
-  },
-  {
-    title: "SCALE YOUR GROWTH",
-    body: "We replicate winning playbooks across your entire portfolio simultaneously. We ensure consistent execution across all locations.",
-    icon: <LayoutGrid size={22} strokeWidth={1.5} />
-  },
-  {
-    title: "MEASURABLE KPI'S",
-    body: "We track registrations, app downloads, and daily active users — reporting directly against your KPIs to ensure measurable growth.",
-    icon: <Activity size={22} strokeWidth={1.5} />
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -41,77 +17,113 @@ export default function AboutPage() {
       <NavBar />
       <main id="main-content">
         
-        {/* CLEANER, SMALLER HERO */}
-        <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 bg-white overflow-hidden border-b border-black/5">
-          {/* Subtle Red Accent */}
-          <div className="absolute top-0 right-0 w-[40vw] h-[40vw] max-w-[600px] bg-[#C8102E]/5 rounded-full blur-[80px] pointer-events-none -translate-y-1/2 translate-x-1/4" />
-          
-          <div className="container-site relative z-10 max-w-4xl">
-            <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white border border-black/5 text-[#C8102E] font-mono text-[10px] md:text-[11px] tracking-[0.2em] font-semibold mb-8 shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C8102E] animate-pulse" />
-              ABOUT US
-            </div>
-            
-            <h1 className="font-display text-[#1A1A1A] leading-[1.05] tracking-tight mb-6" style={{ fontSize: "clamp(2.5rem, 5vw, 4.5rem)" }}>
-              Modern <span className="text-[#C8102E] italic font-light">experiential</span> marketing & brand growth.
+        {/* Mission Statement Hero Section */}
+        <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 bg-black text-white overflow-hidden">
+          <div className="absolute inset-0 bg-dot-grid opacity-10 z-0" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent z-10" />
+          <Image
+            src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=1200&q=80"
+            alt="Sports car wheel motion blur"
+            fill
+            priority
+            className="object-cover z-0 opacity-40"
+          />
+
+          <div className="container-site relative z-20 max-w-4xl text-center px-4">
+            <span className="font-mono text-[10px] text-[#C8102E] tracking-[0.25em] font-bold uppercase block mb-3">
+              Our Vision
+            </span>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-7xl leading-none mb-6 uppercase tracking-tight">
+              Pioneering Automotive <span className="text-[#C8102E]">Journalism</span>
             </h1>
-            
-            <p className="font-body text-[#555] text-[15px] md:text-[17px] leading-[1.8] max-w-2xl font-light">
-              At <strong className="text-[#1A1A1A] font-semibold">CAZOO SPACE</strong>, we believe the future of marketing is built through human connection, creativity, and strategic engagement. Our agency combines modern branding, experiential activations, and growth-focused marketing solutions to help businesses stand out in today's competitive market.
+            <p className="font-body text-[16px] sm:text-[18px] text-white/80 max-w-2xl mx-auto leading-relaxed">
+              We bridge the gap between technical track dynamics and emotional motoring storytelling. From high-voltage battery limits to historic classic car designs, Auto Indian stands as a premium voice for enthusiasts.
             </p>
           </div>
         </section>
 
-        {/* THE STORY LAYOUT */}
-        <section className="py-16 md:py-24 bg-white relative overflow-hidden">
-          <div className="container-site relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-              
-              {/* Left Content */}
-              <div className="lg:col-span-6 flex flex-col items-start pr-0 lg:pr-8">
-                <h2 className="font-display text-[2rem] md:text-[3rem] leading-[1.1] text-[#1A1A1A] mb-6">
-                  Creating meaningful <span className="text-[#C8102E]">human</span> connections.
+        {/* Mission Details Section */}
+        <section className="py-12 md:py-20 bg-white">
+          <div className="container-site max-w-4xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+              <div>
+                <h2 className="font-body font-bold text-xs uppercase tracking-widest text-[#C8102E] mb-3">
+                  Uncompromising Standards
                 </h2>
-                
-                <p className="font-body text-[15px] md:text-[16px] text-[#555] leading-[1.8] font-light mb-6">
-                  Through years of building relationships with major corporations, developers, and emerging brands, we help businesses increase visibility, strengthen trust, and drive long-term growth in today's evolving market.
+                <h3 className="font-display text-2xl md:text-3xl text-[#1A1A1A] leading-snug mb-4 uppercase">
+                  Data-Driven Telemetry
+                </h3>
+                <p className="font-body text-[14px] sm:text-[15px] text-[#555] leading-relaxed">
+                  We don&apos;t just describe how a vehicle feels. We measure it. Every supercar, electric vehicle, and track project we test is instrumented with high-precision GPS data loggers on professional circuits to verify real acceleration, cornering g-forces, and braking figures.
                 </p>
-                
-                <p className="font-body text-[15px] md:text-[16px] text-[#555] leading-[1.8] font-light mb-10">
-                  Whether you are rolling out new hardware across a massive portfolio or launching an app that needs real user adoption, we are the human execution layer: on-site, on-brand, and accountable to your KPIs.
-                </p>
-
-                {/* Stat Grid */}
-                <div className="flex items-center gap-6 p-6 rounded-2xl bg-gradient-to-br from-[#1A1A1A] to-[#2A2A2A] text-white shadow-xl shadow-black/10 w-full max-w-[400px]">
-                  <div className="font-display text-[3.5rem] md:text-[4.5rem] leading-none text-[#C8102E]">
-                    20<span className="text-white">+</span>
-                  </div>
-                  <div className="font-body text-[12px] md:text-[13px] leading-relaxed text-white/80 font-medium">
-                    Years of combined<br />
-                    industry experience
-                  </div>
-                </div>
               </div>
 
-              {/* Right Image */}
-              <div className="lg:col-span-6 w-full h-[300px] md:h-[450px] relative rounded-[30px] md:rounded-[60px] overflow-hidden shadow-xl shadow-black/5">
-                <Image 
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80" 
-                  alt="Meaningful Human Connections"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
+              <div>
+                <h2 className="font-body font-bold text-xs uppercase tracking-widest text-[#C8102E] mb-3">
+                  Preserving History
+                </h2>
+                <h3 className="font-display text-2xl md:text-3xl text-[#1A1A1A] leading-snug mb-4 uppercase">
+                  Motoring Archives
+                </h3>
+                <p className="font-body text-[14px] sm:text-[15px] text-[#555] leading-relaxed">
+                  The future is shifting rapidly to alternative drivetrains, but we remain fiercely committed to historic preservation. Our classic restoration section archives design heritage, vintage engineering feats, and profiles collector automobiles that shaped the history of driving.
+                </p>
               </div>
-
             </div>
           </div>
         </section>
 
-        {/* OUR DNA SECTION */}
-        <PalantirAbout />
+        {/* Team Section (author cards linking to author pages) */}
+        <section className="py-16 md:py-20 bg-[#F8F8F8] border-t border-b border-[#EBEBEB]">
+          <div className="container-site max-w-4xl">
+            <div className="text-center mb-12">
+              <span className="font-mono text-[10px] text-[#C8102E] tracking-widest font-bold uppercase block mb-1">
+                The Editorial Staff
+              </span>
+              <h2 className="font-display text-3xl md:text-4xl text-[#1A1A1A] uppercase tracking-wide">
+                MEET THE TEAM
+              </h2>
+            </div>
 
-        <PalantirCTA />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {authors.map((author) => (
+                <div
+                  key={author.slug}
+                  className="bg-white border border-[#EBEBEB] rounded-2xl p-6 text-center hover:border-[#C8102E] hover:shadow-[0_8px_30px_rgba(0,0,0,0.05)] transition-all duration-300 flex flex-col justify-between"
+                >
+                  <div className="flex flex-col items-center">
+                    <div className="relative w-20 h-20 rounded-full overflow-hidden border border-[#EBEBEB] mb-4 bg-gray-50">
+                      <Image
+                        src={author.avatar}
+                        alt={author.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <h3 className="font-body font-bold text-[16px] text-[#1A1A1A] mb-1">
+                      {author.name}
+                    </h3>
+                    <p className="font-body text-[12px] text-[#555] line-clamp-3 mb-6 px-1">
+                      {author.bio}
+                    </p>
+                  </div>
+                  
+                  <Link
+                    href={`/authors/${author.slug}`}
+                    className="mt-auto w-full border border-black/5 hover:border-[#C8102E] hover:bg-[#FFF0F2] text-[#1A1A1A] hover:text-[#C8102E] font-body text-[11px] font-bold uppercase tracking-wider py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  >
+                    <BookOpen size={12} />
+                    <span>View Profile</span>
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Accordion FAQ Component */}
+        <SectionFAQ />
+
       </main>
       <Footer />
     </>
