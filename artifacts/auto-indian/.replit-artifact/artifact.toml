@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Auto Indian Magazine"
+description = "Auto Indian is a premium automotive magazine web app delivering deep car reviews, electric vehicle features, supercar spotlights, classic restorations, and motorsport news to Indian automotive enthusiasts."
+version = "1.0.0"
+id = "artifacts/auto-indian"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19187
+
+[services.development]
+run = "pnpm --filter @workspace/auto-indian run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/auto-indian", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/auto-indian/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19187"
+BASE_PATH = "/"
