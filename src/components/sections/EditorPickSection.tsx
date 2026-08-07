@@ -19,9 +19,9 @@ export function EditorPickSection() {
   };
 
   return (
-    <section className="py-8 md:py-12 bg-brand-bg">
+    <section className="py-5 md:py-8 bg-brand-bg">
       <div className="container-site">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-4">
           <SectionHeader title="EDITOR'S PICK" link="/trending" />
           <div className="hidden md:flex items-center gap-2">
             <button onClick={() => scroll('left')} className="w-8 h-8 rounded-full border border-brand-border bg-white flex items-center justify-center text-brand-gray hover:text-brand-red hover:border-brand-red transition-colors duration-200">
@@ -35,16 +35,16 @@ export function EditorPickSection() {
 
         <div
           ref={scrollRef}
-          className="flex overflow-x-auto gap-5 pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
+            className="flex overflow-x-auto gap-4 pb-3 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
           style={{ scrollPaddingLeft: '0.5rem' }}
         >
           {articles.map((article) => (
             <Link
               key={article._id}
               href={`/articles/${article.slug}`}
-              className="min-w-[260px] md:min-w-[300px] max-w-[260px] md:max-w-[300px] flex-shrink-0 snap-start group"
+              className="min-w-[220px] md:min-w-[260px] max-w-[220px] md:max-w-[260px] flex-shrink-0 snap-start group"
             >
-              <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-3">
+              <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden mb-2">
                 <img
                   src={article.coverImage}
                   alt={article.title}

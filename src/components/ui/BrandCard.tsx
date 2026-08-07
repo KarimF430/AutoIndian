@@ -26,7 +26,7 @@ export function BrandCard({ brand }: BrandCardProps) {
 
   return (
     <Link href={`/brands/${brand.slug}`} className="block group">
-      <div className="aspect-square flex flex-col items-center justify-center p-4 bg-white border border-brand-border rounded-xl transition-all duration-200 cursor-pointer hover:border-brand-red hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]">
+      <div className="aspect-square flex flex-col items-center justify-center p-3 bg-white border border-brand-border rounded-lg transition-all duration-200 cursor-pointer hover:border-brand-red hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]">
         {!imgError ? (
           <img
             src={brand.logo}
@@ -36,13 +36,13 @@ export function BrandCard({ brand }: BrandCardProps) {
           />
         ) : (
           <div
-            className="w-14 h-14 rounded-xl flex items-center justify-center mb-2 transition-transform duration-200 group-hover:scale-105"
+            className="w-10 h-10 rounded-lg flex items-center justify-center mb-1.5 transition-transform duration-200 group-hover:scale-105"
             style={{ backgroundColor: color }}
           >
-            <span className="text-white font-display text-2xl tracking-wide">{initials}</span>
+            <span className="text-white font-display text-lg tracking-wide">{initials}</span>
           </div>
         )}
-        <span className="font-body font-bold text-[11px] uppercase tracking-wider text-brand-gray group-hover:text-brand-black transition-colors duration-200 mt-2 text-center leading-tight">
+        <span className="font-body font-bold text-[10px] uppercase tracking-wider text-brand-gray group-hover:text-brand-black transition-colors duration-200 mt-1.5 text-center leading-tight">
           {brand.name}
         </span>
       </div>

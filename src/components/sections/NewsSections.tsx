@@ -26,10 +26,10 @@ export function NewsSection({ title, link, articles }: NewsSectionProps) {
   };
 
   return (
-    <section className="py-8 md:py-12">
+    <section className="py-5 md:py-8">
       <div className="container-site">
         {/* Section Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-4">
           <SectionHeader title={title} link={link} />
           {carouselArticles.length > 0 && (
             <div className="hidden md:flex items-center gap-2">
@@ -44,11 +44,11 @@ export function NewsSection({ title, link, articles }: NewsSectionProps) {
         </div>
 
         {/* Hero + List Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 mb-5">
           {/* Hero Card */}
           <div className="lg:col-span-7">
             <Link href={`/articles/${heroArticle.slug}`} className="block group">
-              <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-4">
+              <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden mb-3">
                 <img
                   src={heroArticle.coverImage}
                   alt={heroArticle.title}
@@ -59,10 +59,10 @@ export function NewsSection({ title, link, articles }: NewsSectionProps) {
                 <span className="inline-flex items-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] px-2.5 py-[3px] rounded bg-brand-red text-white mb-3">
                   {heroArticle.category}
                 </span>
-                <h3 className="font-display text-2xl md:text-3xl lg:text-4xl text-brand-black group-hover:text-brand-red transition-colors duration-200 leading-[0.95] mb-2">
+                <h3 className="font-display text-xl md:text-2xl lg:text-3xl text-brand-black group-hover:text-brand-red transition-colors duration-200 leading-[0.95] mb-1.5">
                   {heroArticle.title}
                 </h3>
-                <p className="font-body text-sm text-brand-gray line-clamp-2 mb-3">
+                <p className="font-body text-xs text-brand-gray line-clamp-2 mb-2">
                   {heroArticle.excerpt}
                 </p>
                 <div className="flex items-center gap-2 text-brand-gray">
@@ -79,9 +79,9 @@ export function NewsSection({ title, link, articles }: NewsSectionProps) {
               <Link
                 key={article._id}
                 href={`/articles/${article.slug}`}
-                className={`group flex gap-4 py-4 ${i < listArticles.length - 1 ? 'border-b border-brand-border' : ''}`}
+                className={`group flex gap-3 py-3 ${i < listArticles.length - 1 ? 'border-b border-brand-border' : ''}`}
               >
-                <div className="flex-shrink-0 w-[100px] h-[72px] rounded-lg overflow-hidden">
+                <div className="flex-shrink-0 w-[80px] h-[58px] rounded-lg overflow-hidden">
                   <img
                     src={article.coverImage}
                     alt={article.title}
@@ -104,16 +104,16 @@ export function NewsSection({ title, link, articles }: NewsSectionProps) {
         {carouselArticles.length > 0 && (
           <div
             ref={scrollRef}
-            className="flex overflow-x-auto gap-5 pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
+            className="flex overflow-x-auto gap-4 pb-3 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
             style={{ scrollPaddingLeft: '0.5rem' }}
           >
             {carouselArticles.map((article) => (
               <Link
                 key={article._id}
                 href={`/articles/${article.slug}`}
-                className="min-w-[260px] md:min-w-[300px] max-w-[260px] md:max-w-[300px] flex-shrink-0 snap-start group"
+                className="min-w-[220px] md:min-w-[260px] max-w-[220px] md:max-w-[260px] flex-shrink-0 snap-start group"
               >
-                <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden mb-3">
+                  <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden mb-2">
                   <img
                     src={article.coverImage}
                     alt={article.title}

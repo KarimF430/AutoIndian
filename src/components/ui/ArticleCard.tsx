@@ -19,14 +19,14 @@ export function ArticleCard({ article, className = '' }: ArticleCardProps) {
             className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
           />
         </div>
-        <div className="p-4 md:p-5 flex flex-col flex-1">
-          <div className="mb-3">
+        <div className="p-3 md:p-4 flex flex-col flex-1">
+          <div className="mb-2">
             <CategoryTag category={article.category} />
           </div>
-          <h3 className="font-display text-lg md:text-xl leading-tight text-brand-black group-hover:text-brand-red transition-colors duration-200 mb-auto line-clamp-2">
+          <h3 className="font-display text-base md:text-lg leading-tight text-brand-black group-hover:text-brand-red transition-colors duration-200 mb-auto line-clamp-2">
             {article.title}
           </h3>
-          <p className="font-mono text-[10px] text-brand-gray tracking-wider uppercase font-bold mt-4">
+          <p className="font-mono text-[9px] text-brand-gray tracking-wider uppercase font-bold mt-3">
             {article.readTime} MIN READ
           </p>
         </div>
