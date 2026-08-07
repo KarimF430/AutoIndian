@@ -1,18 +1,52 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { Link } from 'wouter';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { BrandCard } from '@/components/ui/BrandCard';
 import { popularBrands } from '@/data/brands';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export function ExploreByBrandsSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (dir: 'left' | 'right') => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({ left: dir === 'left' ? -200 : 200, behavior: 'smooth' });
+  };
+
   return (
-    <section className="py-12 md:py-16">
+    <section className="py-8 md:py-12">
       <div className="container-site">
-        <SectionHeader title="EXPLORE BY BRANDS" link="/brands" />
-        
-        <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-3 md:gap-6 max-w-4xl mx-auto">
+        <div className="flex items-center justify-between mb-6">
+          <SectionHeader title="EXPLORE BY BRANDS" link="/brands" />
+          <div className="hidden md:flex items-center gap-2">
+            <button onClick={() => scroll('left')} className="w-8 h-8 rounded-full border border-brand-border flex items-center justify-center text-brand-gray hover:text-brand-red hover:border-brand-red transition-colors duration-200">
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button onClick={() => scroll('right')} className="w-8 h-8 rounded-full border border-brand-border flex items-center justify-center text-brand-gray hover:text-brand-red hover:border-brand-red transition-colors duration-200">
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={scrollRef}
+          className="flex overflow-x-auto gap-4 pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
+          style={{ scrollPaddingLeft: '0.5rem' }}
+        >
           {popularBrands.map((brand) => (
-            <BrandCard key={brand.slug} brand={brand} />
+            <div
+              key={brand.slug}
+              className="min-w-[130px] md:min-w-[150px] max-w-[130px] md:max-w-[150px] flex-shrink-0 snap-start"
+            >
+              <BrandCard brand={brand} />
+            </div>
           ))}
+        </div>
+
+        <div className="text-center mt-6">
+          <Link href="/brands" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-red text-brand-red font-mono text-xs font-bold uppercase tracking-wider hover:bg-brand-red hover:text-white transition-all duration-200">
+            Explore All Brands
+          </Link>
         </div>
       </div>
     </section>

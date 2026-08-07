@@ -155,12 +155,11 @@
     border: 1px solid #EBEBEB;
     border-radius: 12px;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .card:hover {
     border-color: #C8102E;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
   }
 
   .bg-dot-grid {
@@ -196,7 +195,7 @@
     background: #C8102E;
     padding: 10px 20px;
     border-radius: 8px;
-    transition: all 0.2s;
+    transition: background 0.2s ease;
     cursor: pointer;
     border: none;
     white-space: nowrap;
@@ -218,15 +217,9 @@
     padding: 8px 16px;
     border-radius: 8px;
     border: 1.5px solid #C8102E;
-    transition: all 0.2s;
+    transition: background 0.2s ease, color 0.2s ease;
     cursor: pointer;
     white-space: nowrap;
   }
   .btn-outline-red:hover { background: #FFF0F2; }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-  .animate-float { animation: float 3s ease-in-out infinite; }
 }

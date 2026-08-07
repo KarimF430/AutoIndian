@@ -3,6 +3,7 @@ import { NavBar } from '@/components/layout/NavBar';
 import { Footer } from '@/components/layout/Footer';
 import { ArticleCard } from '@/components/ui/ArticleCard';
 import { getArticles } from '@/data/articles';
+import { Seo } from '@/components/seo/Seo';
 
 export function TrendingPage() {
   const [filter, setFilter] = useState<'today' | 'week' | 'month'>('week');
@@ -19,6 +20,7 @@ export function TrendingPage() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-brand-bg">
+      <Seo title="Trending" description="Trending automotive stories, most-read articles, and popular reviews on Auto Indian." />
       <NavBar />
       
       <main className="flex-1 py-12 md:py-20">

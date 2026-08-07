@@ -3,6 +3,7 @@ import { NavBar } from '@/components/layout/NavBar';
 import { Footer } from '@/components/layout/Footer';
 import { BrandCard } from '@/components/ui/BrandCard';
 import { brands } from '@/data/brands';
+import { Seo } from '@/components/seo/Seo';
 
 export function BrandsPage() {
   const cars = brands.filter(b => b.type === 'car' || b.type === 'both');
@@ -10,6 +11,7 @@ export function BrandsPage() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-brand-bg">
+      <Seo title="All Brands" description="Explore all automotive brands — cars and bikes — on Auto Indian. News, reviews, and models for every brand." />
       <NavBar />
       
       <main className="flex-1 py-12 md:py-20">

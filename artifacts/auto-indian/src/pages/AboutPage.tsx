@@ -1,15 +1,20 @@
 import React from 'react';
 import { NavBar } from '@/components/layout/NavBar';
 import { Footer } from '@/components/layout/Footer';
+import { Seo } from '@/components/seo/Seo';
 
 export function AboutPage() {
   return (
     <div className="min-h-[100dvh] flex flex-col bg-white">
+      <Seo
+        title="About Us"
+        description="Meet the editors and learn about Auto Indian's editorial standards. India's premier automotive magazine for car and bike enthusiasts."
+      />
       <NavBar />
       
       <main className="flex-1">
         {/* Mission Hero */}
-        <section className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center pt-[108px] md:pt-[126px]">
+        <section className="relative w-full h-[60vh] min-h-[400px] flex items-center justify-center">
           <div className="absolute inset-0 z-0">
             <img 
               src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1920&q=80" 

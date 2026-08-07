@@ -5,6 +5,7 @@ import { Footer } from '@/components/layout/Footer';
 import { getBrandBySlug } from '@/data/brands';
 import { ChevronRight } from 'lucide-react';
 import NotFound from './not-found';
+import { Seo } from '@/components/seo/Seo';
 
 export function BrandDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -14,11 +15,15 @@ export function BrandDetailPage() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-brand-bg">
+      <Seo
+        title={`${brand.name} — Models, News & Reviews`}
+        description={`Explore all ${brand.name} models, latest news, expert reviews, and comprehensive coverage on Auto Indian.`}
+      />
       <NavBar />
       
       <main className="flex-1">
         {/* Brand Header */}
-        <section className="bg-white border-b border-brand-border py-12 md:py-20 mt-[108px] md:mt-[126px]">
+        <section className="bg-white border-b border-brand-border py-12 md:py-20">
           <div className="container-site">
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
               <div className="w-32 h-32 md:w-48 md:h-48 rounded-2xl border border-brand-border flex items-center justify-center p-6 bg-white shadow-sm">

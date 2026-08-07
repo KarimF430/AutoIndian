@@ -7,6 +7,7 @@ import { getBrandBySlug } from '@/data/brands';
 import { getArticles } from '@/data/articles';
 import { ChevronRight } from 'lucide-react';
 import NotFound from './not-found';
+import { Seo } from '@/components/seo/Seo';
 
 export function ModelStoriesPage() {
   const { brandSlug, modelSlug } = useParams<{ brandSlug: string; modelSlug: string }>();
@@ -34,9 +35,13 @@ export function ModelStoriesPage() {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-brand-bg">
+      <Seo
+        title={`${brand.name} ${model.name} — News, Reviews & Specs`}
+        description={`Latest news, reviews, and detailed specifications for the ${brand.name} ${model.name}. Price: ${model.priceRange || 'TBA'}.`}
+      />
       <NavBar />
       
-      <main className="flex-1 pt-[108px] md:pt-[126px]">
+      <main className="flex-1">
         {/* Breadcrumb */}
         <div className="bg-white border-b border-brand-border py-4">
           <div className="container-site">

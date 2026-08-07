@@ -26,23 +26,23 @@ export function BrandCard({ brand }: BrandCardProps) {
 
   return (
     <Link href={`/brands/${brand.slug}`} className="block group">
-      <div className="card aspect-square flex flex-col items-center justify-center p-4 bg-white hover:bg-[#F8F8F8] transition-all duration-200 cursor-pointer">
+      <div className="aspect-square flex flex-col items-center justify-center p-4 bg-white border border-brand-border rounded-xl transition-all duration-200 cursor-pointer hover:border-brand-red hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)]">
         {!imgError ? (
           <img
             src={brand.logo}
             alt={brand.name}
-            className="max-w-[65%] max-h-[50%] object-contain opacity-70 group-hover:opacity-100 transition-opacity"
+            className="max-w-[65%] max-h-[50%] object-contain opacity-60 group-hover:opacity-100 transition-opacity duration-200"
             onError={() => setImgError(true)}
           />
         ) : (
           <div
-            className="w-14 h-14 rounded-xl flex items-center justify-center mb-2 transition-transform group-hover:scale-110"
+            className="w-14 h-14 rounded-xl flex items-center justify-center mb-2 transition-transform duration-200 group-hover:scale-105"
             style={{ backgroundColor: color }}
           >
             <span className="text-white font-display text-2xl tracking-wide">{initials}</span>
           </div>
         )}
-        <span className="font-body font-bold text-[11px] uppercase tracking-wider text-brand-gray group-hover:text-brand-black transition-colors mt-2 text-center leading-tight">
+        <span className="font-body font-bold text-[11px] uppercase tracking-wider text-brand-gray group-hover:text-brand-black transition-colors duration-200 mt-2 text-center leading-tight">
           {brand.name}
         </span>
       </div>

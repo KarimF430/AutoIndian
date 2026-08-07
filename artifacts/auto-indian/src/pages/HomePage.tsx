@@ -1,67 +1,78 @@
 import React from 'react';
+import { Link } from 'wouter';
 import { NavBar } from '@/components/layout/NavBar';
 import { Footer } from '@/components/layout/Footer';
 import { LatestNewsSection, CarNewsSection, BikeNewsSection } from '@/components/sections/NewsSections';
 import { EditorPickSection } from '@/components/sections/EditorPickSection';
 import { ExploreByBrandsSection } from '@/components/sections/ExploreByBrandsSection';
 import { getArticles } from '@/data/articles';
-import { Link } from 'wouter';
+import { CategoryTag } from '@/components/ui/CategoryTag';
+import { Seo } from '@/components/seo/Seo';
 
 export function HomePage() {
   const featuredArticle = getArticles().find(a => a.featured) || getArticles()[0];
 
   return (
-    <div className="min-h-[100dvh] flex flex-col">
+    <div className="min-h-[100dvh] flex flex-col bg-white">
+      <Seo
+        title="Cars, Bikes & Automotive News"
+        description="India's premier automotive magazine. Expert car and bike reviews, latest news, EV coverage, and motorsport analysis — all with Indian pricing in INR."
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          "name": "Auto Indian",
+          "description": "India's premier automotive magazine covering cars, bikes, EVs, and motorsport.",
+          "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": getArticles().length,
+            "itemListElement": getArticles().slice(0, 10).map((a, i) => ({
+              "@type": "ListItem",
+              "position": i + 1,
+              "url": `/articles/${a.slug}`,
+              "name": a.title
+            }))
+          }
+        }}
+      />
       <NavBar />
-      
+
       <main className="flex-1">
-        {/* Dark Hero Section for Home */}
-        <section className="relative w-full h-[70vh] md:h-[80vh] min-h-[500px] flex items-end pb-16 md:pb-24 pt-[110px]">
-          {/* Background Image & Gradient */}
-          <div className="absolute inset-0 z-0">
-            <img 
-              src={featuredArticle?.coverImage} 
-              alt="Hero Cover" 
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20" />
-          </div>
-          
-          <div className="container-site relative z-10 w-full">
-            <div className="max-w-4xl">
-              <div className="mb-4">
-                <span className="inline-flex items-center font-mono text-xs md:text-sm font-bold uppercase tracking-[0.15em] px-3 py-1 rounded bg-brand-red text-white">
-                  {featuredArticle?.category}
-                </span>
+        {/* Featured Story — carwow-style hero */}
+        <section className="pt-2 pb-8 md:pb-12">
+          <div className="container-site">
+            <Link href={`/articles/${featuredArticle?.slug}`} className="block group">
+              <div className="relative w-full aspect-[16/9] md:aspect-[2.4/1] rounded-2xl overflow-hidden">
+                <img
+                  src={featuredArticle?.coverImage}
+                  alt={featuredArticle?.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10 lg:p-12">
+                  <CategoryTag category={featuredArticle?.category || ''} />
+                  <h1 className="font-display text-3xl md:text-5xl lg:text-6xl xl:text-7xl text-white leading-[0.88] mt-4 mb-3 max-w-4xl group-hover:text-brand-red transition-colors duration-200">
+                    {featuredArticle?.title}
+                  </h1>
+                  <p className="font-body text-sm md:text-base text-white/60 max-w-2xl line-clamp-2">
+                    {featuredArticle?.excerpt}
+                  </p>
+                  <div className="flex items-center gap-3 mt-4">
+                    <span className="font-mono text-[10px] md:text-xs text-white/50 uppercase tracking-wider">{featuredArticle?.readTime} min read</span>
+                  </div>
+                </div>
               </div>
-              <Link href={`/articles/${featuredArticle?.slug}`}>
-                <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-white leading-[0.9] mb-6 hover:text-brand-red transition-colors cursor-pointer line-clamp-3">
-                  {featuredArticle?.title}
-                </h1>
-              </Link>
-              <p className="font-body text-lg md:text-xl text-gray-300 max-w-2xl mb-8 line-clamp-2">
-                {featuredArticle?.excerpt}
-              </p>
-              <div className="flex items-center gap-6">
-                <Link href={`/articles/${featuredArticle?.slug}`} className="btn-red text-sm py-3 px-8">
-                  Read Article
-                </Link>
-                <p className="font-mono text-xs text-gray-400 tracking-wider uppercase font-bold">
-                  {featuredArticle?.readTime} MIN READ
-                </p>
-              </div>
-            </div>
+            </Link>
           </div>
         </section>
 
-        <LatestNewsSection />
-        <CarNewsSection />
-        <EditorPickSection />
-        <BikeNewsSection />
-        <ExploreByBrandsSection />
-        
+        {/* Sections */}
+        <div id="latest-news"><LatestNewsSection /></div>
+        <div id="car-news"><CarNewsSection /></div>
+        <div id="editors-pick"><EditorPickSection /></div>
+        <div id="bike-news"><BikeNewsSection /></div>
+        <div id="explore-brands"><ExploreByBrandsSection /></div>
       </main>
-      
+
       <Footer />
     </div>
   );

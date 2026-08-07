@@ -10,17 +10,17 @@ interface ArticleHeroCardProps {
 export function ArticleHeroCard({ article }: ArticleHeroCardProps) {
   return (
     <Link href={`/articles/${article.slug}`} className="block group">
-      <div className="card border-none bg-transparent">
+      <div className="bg-transparent">
         <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mb-4">
-          <img 
-            src={article.coverImage} 
-            alt={article.title} 
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          <img
+            src={article.coverImage}
+            alt={article.title}
+            className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
           />
         </div>
         <div className="space-y-2">
           <CategoryTag category={article.category} />
-          <h3 className="font-display text-2xl md:text-4xl leading-none text-brand-black group-hover:text-brand-red transition-colors line-clamp-2">
+          <h3 className="font-display text-2xl md:text-4xl leading-none text-brand-black group-hover:text-brand-red transition-colors duration-200 line-clamp-2">
             {article.title}
           </h3>
           <p className="font-mono text-[10px] md:text-xs text-brand-gray tracking-wider uppercase font-bold mt-2">

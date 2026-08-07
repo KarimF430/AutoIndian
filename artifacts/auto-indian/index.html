@@ -2,20 +2,63 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Auto Indian Magazine</title>
-    <meta name="description" content="Auto Indian Magazine — built on Replit. Update this description to reflect the app." />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Auto Indian Magazine" />
-    <meta property="og:description" content="Auto Indian Magazine — built on Replit. Update this description to reflect the app." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+    <title>Auto Indian — Cars, Bikes & Automotive News</title>
+    <meta name="description" content="India's premier automotive magazine. Expert car and bike reviews, latest news, EV coverage, and motorsport analysis — all with Indian pricing in INR." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#C8102E" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Auto Indian — Cars, Bikes & Automotive News" />
+    <meta property="og:description" content="India's premier automotive magazine. Expert car and bike reviews, latest news, EV coverage, and motorsport analysis." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Auto Indian" />
+    <meta property="og:image" content="/logo-1.png" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Auto Indian Magazine" />
-    <meta name="twitter:description" content="Auto Indian Magazine — built on Replit. Update this description to reflect the app." />
+    <meta name="twitter:title" content="Auto Indian — Cars, Bikes & Automotive News" />
+    <meta name="twitter:description" content="India's premier automotive magazine. Expert car and bike reviews, latest news, EV coverage, and motorsport analysis." />
+    <meta name="twitter:image" content="/logo-1.png" />
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="apple-touch-icon" href="/logo-1.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- JSON-LD: Organization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Auto Indian",
+      "url": "/",
+      "logo": "/logo-1.png",
+      "description": "India's premier automotive magazine covering cars, bikes, EVs, and motorsport.",
+      "sameAs": []
+    }
+    </script>
+
+    <!-- JSON-LD: WebSite (enables sitelinks search box) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Auto Indian",
+      "url": "/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
