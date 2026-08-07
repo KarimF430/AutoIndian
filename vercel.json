@@ -1,6 +1,5 @@
 {
   "framework": "vite",
-  "installCommand": "pnpm install",
-  "buildCommand": "pnpm run build",
-  "outputDirectory": "artifacts/auto-indian/dist"
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/public"
 }
